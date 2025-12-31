@@ -1,0 +1,92 @@
+{% extends 'common/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Page Heading -->
+    <div class="text-center mb-4">
+        <h3 class="fw-bold">Choose a Specialization</h3>
+        <p class="text-muted">Select the type of doctor you want to consult</p>
+    </div>
+
+    <!-- Specialization Cards -->
+    <div class="row g-4">
+
+        <!-- Gynaecology -->
+        <div class="col-12 col-sm-6 col-md-4">
+            <a href="/appointments/doctors/Gynaecology/" class="text-decoration-none">
+                <div class="card h-100 shadow-sm text-center p-4 specialty-card">
+                    <h5 class="fw-bold text-dark">Gynaecology</h5>
+                    <p class="text-muted small">Women’s health & pregnancy</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Dermatologist -->
+        <div class="col-12 col-sm-6 col-md-4">
+            <a href="/appointments/doctors/Dermatologist/" class="text-decoration-none">
+                <div class="card h-100 shadow-sm text-center p-4 specialty-card">
+                    <h5 class="fw-bold text-dark">Dermatology</h5>
+                    <p class="text-muted small">Skin, hair & nail issues</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- General Physician -->
+        <div class="col-12 col-sm-6 col-md-4">
+            <a href="/appointments/doctors/General Physician/" class="text-decoration-none">
+                <div class="card h-100 shadow-sm text-center p-4 specialty-card">
+                    <h5 class="fw-bold text-dark">General Physician</h5>
+                    <p class="text-muted small">Common illnesses & fever</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Pediatrician -->
+        <div class="col-12 col-sm-6 col-md-4">
+            <a href="/appointments/doctors/Pediatrician/" class="text-decoration-none">
+                <div class="card h-100 shadow-sm text-center p-4 specialty-card">
+                    <h5 class="fw-bold text-dark">Pediatrics</h5>
+                    <p class="text-muted small">Child health care</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Cardiologist -->
+        <div class="col-12 col-sm-6 col-md-4">
+            <a href="/appointments/doctors/Cardiologist/" class="text-decoration-none">
+                <div class="card h-100 shadow-sm text-center p-4 specialty-card">
+                    <h5 class="fw-bold text-dark">Cardiology</h5>
+                    <p class="text-muted small">Heart-related problems</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Neurologist -->
+        <div class="col-12 col-sm-6 col-md-4">
+            <a href="/appointments/doctors/Neurologist/" class="text-decoration-none">
+                <div class="card h-100 shadow-sm text-center p-4 specialty-card">
+                    <h5 class="fw-bold text-dark">Neurology</h5>
+                    <p class="text-muted small">Brain & nervous system</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- Simple Hover Effect -->
+<style>
+.specialty-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.specialty-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<div class="container mt-5 col-md-6">
+<h4>Book Appointment</h4>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<label>Select Time</label>
+<input type="datetime-local" name="time" class="form-control mb-2">
+
+<label>Symptoms</label>
+<textarea name="symptoms" class="form-control mb-2"></textarea>
+
+<label>Upload Medical Document</label>
+<input type="file" name="document" class="form-control mb-3">
+
+<button class="btn btn-success w-100">
+Confirm Appointment
+</button>
+
+</form>
+</div>
+{% endblock %}

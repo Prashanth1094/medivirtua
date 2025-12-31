@@ -1,0 +1,33 @@
+{% extends 'common/base.html' %}
+{% block content %}
+
+<div class="container mt-5 col-md-6 text-center">
+
+    {% if not submitted %}
+        <h3 class="text-danger mb-4">🚨 Trigger Emergency Alert</h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Description of Emergency</label>
+            <textarea name="description" class="form-control mb-3" rows="3" required></textarea>
+
+            <label>Location</label>
+            <input type="text" name="location" class="form-control mb-3" required>
+
+            <label>Contact Number</label>
+            <input type="tel" name="contact" class="form-control mb-4" required>
+
+            <button class="btn btn-danger w-100">
+                🚨 Send Emergency Alert
+            </button>
+        </form>
+
+    {% else %}
+        <h3 class="text-danger">🚨 Emergency Alert Sent</h3>
+        <p>Available doctors are being notified.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

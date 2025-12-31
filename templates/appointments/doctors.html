@@ -1,0 +1,34 @@
+{% extends 'common/base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <h3 class="text-center mb-4">
+        Available {{ spec }} Doctors
+    </h3>
+
+    {% if doctors %}
+    <div class="row g-4">
+
+        {% for doctor in doctors %}
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 h-100 text-center">
+                <h5 class="fw-bold">{{ doctor.name }}</h5>
+                <p class="text-muted">{{ doctor.specialization }}</p>
+
+                <a href="/appointments/book/{{ doctor.id }}/{{ spec }}/"
+                   class="btn btn-primary btn-sm mt-3">
+                    Book Appointment
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+    {% else %}
+        <p class="text-center text-danger fw-bold">
+            No doctors available
+        </p>
+    {% endif %}
+</div>
+
+{% endblock %}

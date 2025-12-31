@@ -1,0 +1,22 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<div class="container mt-5 col-md-6">
+<h3>Add Medical Record & Prescription</h3>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="patient_id" value="{{ request.GET.patient_id }}">
+<input type="hidden" name="doctor_id" value="{{ request.GET.doctor_id }}">
+
+<label>Diagnosis</label>
+<textarea name="diagnosis" class="form-control mb-2"></textarea>
+
+<label>Prescription</label>
+<textarea name="prescription" class="form-control mb-2"></textarea>
+
+<label>Follow-up Date</label>
+<input type="date" name="follow_up_date" class="form-control mb-2">
+
+<button class="btn btn-success w-100">Save Record</button>
+</form>
+</div>
+{% endblock %}

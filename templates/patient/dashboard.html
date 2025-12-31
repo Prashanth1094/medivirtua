@@ -1,0 +1,97 @@
+{% extends 'common/base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Welcome -->
+    <div class="text-center mb-4">
+        <h3 class="fw-bold">Welcome to MEDIVIRTUA</h3>
+        <p class="text-muted">
+            Instant doctor consultation & emergency medical support
+        </p>
+    </div>
+
+    <!-- EMERGENCY BUTTON -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body text-center">
+            <h5 class="text-danger fw-bold mb-2">Emergency Assistance</h5>
+            <p class="text-muted small">
+                Immediately alert available doctors in case of emergency
+            </p>
+
+            <a href="/emergency/trigger/" 
+               class="btn btn-danger btn-lg w-100 fw-bold">
+                🚨 EMERGENCY – CONNECT DOCTOR
+            </a>
+        </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <a href="/appointments/specialty/" 
+               class="btn btn-primary w-100 py-3">
+                📅 Book Doctor Appointment
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a href="/appointments/records/" 
+               class="btn btn-info w-100 py-3 text-white">
+                📄 View My Medical Records
+            </a>
+        </div>
+    </div>
+
+    <!-- SPECIALISTS -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">Consult Specialists</h5>
+
+            <div class="row text-center g-3">
+
+                <div class="col-6 col-md-3">
+                    <div class="specialist-box">👩‍⚕️ Gynecologist</div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="specialist-box">🧴 Dermatology</div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="specialist-box">🩺 General Physician</div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="specialist-box">👶 Pediatrics</div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="specialist-box">❤️ Cardiology</div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="specialist-box">🧠 Neurology</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- UI Enhancements -->
+<style>
+.specialist-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.specialist-box:hover {
+    background: #e9f2ff;
+    transform: translateY(-3px);
+}
+</style>
+
+{% endblock %}

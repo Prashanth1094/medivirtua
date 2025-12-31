@@ -1,0 +1,82 @@
+{% extends 'common/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="text-center my-5">
+    <h2 class="fw-bold">
+        Consult top doctors online for any health concern
+    </h2>
+    <p class="text-muted">
+        Private online consultations with verified doctors in all specialties
+    </p>
+    <a href="/appointments/specialty/" class="btn btn-primary mt-3">
+        View All Specialities
+    </a>
+</section>
+
+<!-- ONLINE CONSULTATIONS -->
+<section class="my-5">
+    <div class="row g-4">
+
+        {% for item in consultations %}
+        <div class="col-12 col-sm-6 col-md-4">
+            <div class="consult-card h-100">
+
+                <div class="consult-img">
+                    <img src="{% static item.image %}" alt="{{ item.title }}">
+                </div>
+
+                <h5 class="mt-3">{{ item.title }}</h5>
+                <p class="text-muted">{{ item.subtitle }}</p>
+
+                <a href="/appointments/specialty/" 
+                   class="btn btn-outline-primary btn-sm mt-auto">
+                    CONSULT NOW
+                </a>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="my-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold">Read top articles from health experts</h4>
+        <a href="#" class="text-decoration-none">See all articles</a>
+    </div>
+
+    <div class="row g-4">
+        {% for article in articles %}
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm">
+                <img src="{% static article.image %}" class="card-img-top" alt="{{ article.title }}">
+                <div class="card-body">
+                    <span class="badge bg-secondary">{{ article.category }}</span>
+                    <h6 class="mt-2">{{ article.title }}</h6>
+                    <p class="text-muted small">{{ article.author }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- APP DOWNLOAD -->
+<section class="bg-light p-5 text-center mt-5">
+    <h4 class="fw-bold">Download MEDIVIRTUA App</h4>
+    <p class="text-muted">
+        Access video consultation with top doctors anytime, anywhere.
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 mt-3">
+        <img src="{% static 'images/playstore.jpg' %}" height="45">
+        <img src="{% static 'images/appstore.png' %}" height="45">
+    </div>
+</section>
+
+{% endblock %}

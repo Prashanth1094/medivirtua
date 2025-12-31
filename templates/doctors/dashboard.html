@@ -1,0 +1,20 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<div class="container mt-5">
+<h3>Doctor Dashboard</h3>
+
+<a href="/appointments/add_record/{{ ap.id }}/" class="btn btn-primary btn-sm mt-2">
+Add Record / Prescription
+</a>
+
+
+<h5 class="text-danger">Emergency Alerts</h5>
+{% for alert in alerts %}
+<div class="alert alert-danger">
+Emergency Patient ID: {{ alert.patient_id }}
+</div>
+{% empty %}
+<p>No emergencies</p>
+{% endfor %}
+</div>
+{% endblock %}
